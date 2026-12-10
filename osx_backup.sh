@@ -2,8 +2,10 @@
 set -eu
 
 # Back up into a per-machine folder so that machines sharing iCloud Drive
-# do not overwrite each other's backups.
-BACKUP_DIR="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Shared/auto_backups/$(scutil --get LocalHostName)"
+# do not overwrite each other's backups. Host names can collide across
+# machines, so the serial number is appended to keep the folder unique.
+SERIAL="$(ioreg -rd1 -c IOPlatformExpertDevice | awk -F'"' '/IOPlatformSerialNumber/{print $4}')"
+BACKUP_DIR="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Shared/auto_backups/$(scutil --get LocalHostName)-$SERIAL"
 mkdir -p "$BACKUP_DIR"
 
 # cp exits non-zero on sockets and broken symlinks; keep going so that
