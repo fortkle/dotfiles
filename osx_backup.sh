@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eu
 
-BACKUP_DIR="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Dropbox/auto_backups"
+BACKUP_DIR="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Shared/auto_backups"
 mkdir -p "$BACKUP_DIR"
 
 for dir in .ssh .config .hammerspoon
