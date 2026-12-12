@@ -103,3 +103,5 @@ mas install 425424353
 mas install 302584613
 # Tailscale
 mas install 1475387142
+# Amphetamine
+mas install 937984704
